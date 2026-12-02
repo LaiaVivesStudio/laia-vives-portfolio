@@ -1,0 +1,84 @@
+:root {
+  --ink: #111;
+  --paper: #f8f8f6;
+  --line: #bcbcb6;
+  --muted: #5c5c57;
+  --display: 'Space Grotesk', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px Manrope, Arial, sans-serif; }
+
+.grain {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+.site-header {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  height: 78px; padding: 0 4vw; border-bottom: 1px solid var(--line);
+}
+
+.wordmark { color: inherit; font: 500 1.3rem 'DM Mono', monospace; text-decoration: none; }
+.site-header nav { display: flex; gap: 2rem; }
+.site-header a, .language {
+  color: inherit; font: 500 .72rem 'DM Mono', monospace; letter-spacing: .05em;
+  text-decoration: none; text-transform: uppercase;
+}
+.language { padding: 0; border: 0; background: transparent; cursor: pointer; }
+.language i { margin: 0 .2rem; color: #999; font-style: normal; }
+
+.hero { position: relative; min-height: calc(100vh - 78px); padding: 11vh 9vw 4rem; }
+.eyebrow { margin: 0 0 2rem; font: 500 .72rem 'DM Mono', monospace; letter-spacing: .08em; }
+.hero h1 {
+  max-width: 9ch; margin: 0; font: 500 clamp(4.2rem, 8.6vw, 9.5rem)/.95 var(--display);
+  letter-spacing: -.075em;
+}
+.intro { max-width: 29rem; margin: 3rem 0; font-size: 1.05rem; line-height: 1.55; }
+.scroll-cue {
+  display: inline-block; width: max-content; padding-bottom: .4rem; border-bottom: 1px solid var(--ink);
+  color: inherit; font: 500 .72rem 'DM Mono', monospace; letter-spacing: .08em; text-decoration: none;
+}
+
+@keyframes directionReveal { from { opacity: .25; } to { opacity: 1; } }
+
+.work, .approach, .about { padding: 8rem 9vw; }
+.section-top { border-bottom: 2px solid var(--ink); }
+.section-top h2, .approach h2, .about h2 {
+  margin: 0 0 1.2rem; font: 500 clamp(2.8rem, 5vw, 5.5rem)/.9 var(--display); letter-spacing: -.07em;
+}
+.count { font: 500 .8rem 'DM Mono', monospace; }
+.project { border-bottom: 1px solid var(--line); }
+.project-toggle {
+  display: grid; grid-template-columns: 8rem 1.35fr 1fr auto; gap: 1rem; width: 100%; padding: 1.65rem 0;
+  border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; text-align: left;
+}
+.project-index, .project-role, .plus { font: 500 .72rem 'DM Mono', monospace; letter-spacing: .04em; }
+.project-title { font: 500 clamp(1.35rem, 2.1vw, 2.25rem)/1.05 var(--display); letter-spacing: -.06em; }
+.project-title small { display: inline-block; transform: translateY(-.12em); font: 400 .68rem 'DM Mono', monospace; letter-spacing: .03em; vertical-align: middle; }
+.plus { font-size: 1.2rem; }
+.project-detail { display: grid; gap: 1rem; max-height: 0; overflow: hidden; transition: max-height .45s ease, padding .45s ease; }
+.project-detail p { grid-column: 2; margin: 0; font-size: 1rem; line-height: 1.65; }
+.project-detail ul { margin: 0; padding: 0; font: 400 .72rem/1.5 'DM Mono', monospace; list-style: none; }
+.project.open .project-detail { max-height: 500px; padding: 0 0 2rem; }
+.project.open .plus { transform: rotate(45deg); }
+
+.approach p, .about p { max-width: 44rem; font-size: 1.12rem; line-height: 1.7; }
+footer { display: flex; justify-content: space-between; padding: 1.5rem 4vw; font: 400 .7rem 'DM Mono', monospace; letter-spacing: .03em; }
+
+@media (max-width: 720px) {
+  .site-header { padding: 0 1.25rem; }
+  .work, .approach, .about { padding: 5rem 1.25rem; }
+  .hero { padding: 9vh 1.25rem 2rem; }
+  .hero h1 { font-size: clamp(3.7rem, 16vw, 6.5rem); }
+  .project-toggle { grid-template-columns: 2rem 1fr auto; gap: .7rem; }
+  .project-role { display: none; }
+  .project.open .project-detail { max-height: 700px; }
+  footer { flex-direction: column; gap: 1rem; padding: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project-detail { transition: none; }
+}
