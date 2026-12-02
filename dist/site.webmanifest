@@ -1,0 +1,16 @@
+{
+  "name": "Laia Vives — Digital Product & Business Strategy",
+  "short_name": "Laia Vives",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f8f8f6",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
